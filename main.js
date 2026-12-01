@@ -209,11 +209,15 @@
       input.value = '';
       const wait = add('bot', '', 'typing');
       try {
+        // "Simple request" (text/plain, sin headers extra): el navegador no hace la consulta previa CORS.
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 30000);
         const res = await fetch(`${cfg.supabaseUrl}/functions/v1/asistente`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseKey },
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
           body: JSON.stringify({ messages: history.slice(-12) }),
-        });
+          signal: ctrl.signal,
+        }).finally(() => clearTimeout(timer));
         const out = await res.json().catch(() => ({}));
         const text = out.reply || out.error || 'No pude responder ahora. Escríbenos por WhatsApp y te ayudamos.';
         wait.remove(); add('bot', text, out.reply ? '' : 'err');
