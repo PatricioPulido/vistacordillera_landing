@@ -91,13 +91,15 @@ Cómo responder:
 - Si te piden algo que no tiene que ver con el departamento o un viaje a Santiago, redirige amablemente la conversación.`;
 }
 
-function cors(origin: string): Record<string, string> {
+// La función es pública por diseño (un chat del sitio): CORS abierto con "*".
+// El sitio la llama como "simple request" (text/plain, sin headers extra), así
+// el navegador no hace la consulta previa OPTIONS.
+function cors(_origin: string): Record<string, string> {
   return {
-    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Max-Age": "86400",
-    "Vary": "Origin",
   };
 }
 
@@ -111,9 +113,13 @@ function json(body: unknown, status: number, origin: string) {
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") || "";
   const allow = isAllowedOrigin(origin) ? origin : ALLOWED_ORIGINS[0];
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(allow) });
+  if (req.method === "OPTIONS") return new Response("ok", { status: 200, headers: cors(allow) });
   if (req.method !== "POST") return json({ error: "Método no permitido" }, 405, allow);
-  if (origin && !isAllowedOrigin(origin)) return json({ error: "Origen no permitido" }, 403, allow);
+  // Rechaza otros sitios web; deja pasar Origin "null" (algunos navegadores integrados) y sin Origin.
+  if (/^https?:\/\//.test(origin) && !isAllowedOrigin(origin)) {
+    console.warn("Origen rechazado", origin);
+    return json({ error: "Origen no permitido" }, 403, allow);
+  }
 
   // Límite simple por IP (por instancia)
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "anon";
@@ -166,7 +172,9 @@ Deno.serve(async (req: Request) => {
     if (err instanceof Anthropic.RateLimitError) {
       return json({ error: "Hay muchas consultas en este momento. Intenta en un minuto o escríbenos por WhatsApp." }, 429, allow);
     }
-    if (err instanceof Anthropic.APIError) {
+    if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
+      console.error("ANTHROPIC_API_KEY inválida o sin permisos", err.status, err.message);
+    } else if (err instanceof Anthropic.APIError) {
       console.error("Anthropic API error", err.status, err.message);
     } else {
       console.error("Error inesperado", err);
