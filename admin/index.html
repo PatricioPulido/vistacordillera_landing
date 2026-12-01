@@ -147,6 +147,19 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18p
     </section>
 
     <section class="card">
+      <h2>Instagram y sorteo</h2>
+      <p class="hint">Escribe tu usuario de Instagram para que aparezca el botón “Síguenos”. Si activas el sorteo y pegas el link del post, el sitio muestra el sorteo con los pasos para participar, y se esconde solo después de la fecha de término.</p>
+      <label>Usuario de Instagram (sin @)</label><input id="f-instagram" placeholder="vistacordillera505" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <label style="display:flex;align-items:center;gap:8px;margin-top:16px"><input type="checkbox" id="f-sorteo_activo" style="width:auto"> Mostrar el sorteo en el sitio</label>
+      <label>Premio</label><input id="f-sorteo_premio" placeholder="1 noche gratis en el Depto 505">
+      <div class="grid">
+        <div><label>Último día para participar</label><input id="f-sorteo_termina" type="date"></div>
+      </div>
+      <label>Link del post del sorteo</label><input id="f-sorteo_post" type="url" placeholder="https://www.instagram.com/p/…">
+      <label>Bases (una regla por línea)</label><textarea id="f-sorteo_bases" maxlength="4000" style="min-height:170px"></textarea>
+    </section>
+
+    <section class="card">
       <h2>Reseñas</h2>
       <p class="hint">Copia las que más te gusten de Airbnb.</p>
       <div id="reviews"></div>
@@ -169,6 +182,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18p
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
   const $ = (id) => document.getElementById(id);
   const FIELDS = ['titulo','bajada','aviso','asistente_info','rating','reviews','huespedes','dormitorios','camas','banos','whatsapp','airbnb','booking'];
+  const IG_FIELDS = ['instagram','sorteo_premio','sorteo_termina','sorteo_post','sorteo_bases'];
   let data = null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -206,6 +220,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18p
     data = JSON.parse(JSON.stringify(Object.assign({}, window.SITE_CONTENT, remote)));
     FIELDS.forEach((k) => { const el=$('f-'+k); el.value = data[k] ?? ''; el.addEventListener('input', dirty); });
     if (!Array.isArray(data.anfitriones)) data.anfitriones = [];
+    IG_FIELDS.forEach((k) => { const el=$('f-'+k); el.value = data[k] ?? ''; el.addEventListener('input', dirty); });
+    $('f-sorteo_activo').checked = data.sorteo_activo === true; $('f-sorteo_activo').addEventListener('change', dirty);
     renderPhotos(); renderReviews(); renderHosts();
     setStatus(Object.keys(remote).length ? 'Contenido cargado' : 'Mostrando el contenido actual del sitio');
   }
@@ -324,6 +340,9 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18p
 
   $('save').addEventListener('click', async () => {
     FIELDS.forEach((k)=>{ data[k]=$('f-'+k).value.trim(); });
+    IG_FIELDS.forEach((k)=>{ data[k]=$('f-'+k).value.trim(); });
+    data.instagram=data.instagram.replace(/^@/,'').replace(/^https?:\/\/(www\.)?instagram\.com\//i,'').replace(/[/?#].*$/,'');
+    data.sorteo_activo=$('f-sorteo_activo').checked;
     ['reviews','huespedes','dormitorios','camas','banos'].forEach((k)=>{ const n=parseInt(data[k],10); if(!isNaN(n)) data[k]=n; });
     data.resenas=(data.resenas||[]).filter(r=>r.texto.trim());
     data.anfitriones=(data.anfitriones||[]).filter(h=>(h.nombre||'').trim());

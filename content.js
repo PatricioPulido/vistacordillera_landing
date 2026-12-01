@@ -25,6 +25,25 @@ window.SITE_CONTENT = {
   airbnb: "https://www.airbnb.com/h/vistacordillera-santiago-chile",
   booking: "https://www.booking.com/Share-9G10Ls",
 
+  // Instagram: el usuario sin @ (ej: "vistacordillera505"). Vacío = no se muestra nada de Instagram.
+  instagram: "",
+
+  // Sorteo en Instagram. Se muestra solo si está activo, hay Instagram, está el link del post
+  // y todavía no pasa la fecha de término. Si no, se muestra solo la invitación a seguir la cuenta.
+  sorteo_activo: false,
+  sorteo_premio: "1 noche gratis en el Depto 505",
+  sorteo_termina: "2026-12-19",   // último día para participar (AAAA-MM-DD)
+  sorteo_post: "",                // link del post del sorteo en Instagram
+  // Bases: una regla por línea
+  sorteo_bases: [
+    "Participan personas mayores de 18 años, residentes en Chile o en el extranjero.",
+    "Para participar: seguir la cuenta, dar me gusta al post del sorteo y etiquetar a 2 amigos en un comentario. Cada comentario con 2 amigos distintos cuenta como una participación (máximo 3 por persona).",
+    "El sorteo es al azar entre los comentarios válidos de personas que sigan la cuenta en ese momento, y se transmite en vivo por historias de Instagram al día siguiente del cierre. Al ganador se le avisa por mensaje directo y tiene 72 horas para responder; si no, se sortea de nuevo.",
+    "El premio es 1 noche para hasta 3 personas, con limpieza incluida, de domingo a jueves entre el 6 de enero y el 31 de marzo de 2027, según disponibilidad. No aplica en feriados, sus vísperas ni en fechas de eventos masivos en Santiago. Se reserva con al menos 7 días de anticipación por WhatsApp.",
+    "El premio es personal, no se puede cambiar por dinero y aplican las reglas de la casa (sin fiestas ni mascotas).",
+    "Esta promoción no está patrocinada, avalada ni administrada por Instagram o Meta, ni asociada a ellos. Los participantes liberan a Instagram de toda responsabilidad."
+  ].join("\n"),
+
   // Anfitriones: el primero es el contacto principal (al que le llega el WhatsApp).
   // "foto" puede quedar vacía: se muestra la inicial del nombre.
   // "whatsapp" (con 56) es opcional: si lo tiene, su tarjeta muestra un botón para escribirle.

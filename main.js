@@ -86,6 +86,47 @@
         <figcaption><span class="av">${esc((r.nombre || '?').trim().charAt(0))}</span>
           <span><b>${esc(r.nombre)}</b>${r.lugar ? `<small>${esc(r.lugar)}</small>` : ''}</span></figcaption>
       </figure>`).join('');
+
+    renderInstagram(c);
+  }
+
+  // Instagram y sorteo
+  function renderInstagram(c) {
+    const user = String(c.instagram || '').trim().replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?#].*$/, '');
+    const sec = document.getElementById('instagram');
+    const valid = /^[A-Za-z0-9._]{1,30}$/.test(user);
+    sec.hidden = !valid;
+    document.querySelectorAll('[data-sorteo-pill]').forEach((el) => (el.hidden = true));
+    if (!valid) { document.querySelectorAll('.footer-links [data-ig-link]').forEach((a) => (a.hidden = true)); return; }
+    const profile = `https://www.instagram.com/${user}/`;
+    document.querySelectorAll('[data-ig-link]').forEach((a) => { a.href = profile; a.hidden = false; });
+    document.querySelectorAll('[data-ig-handle]').forEach((el) => (el.textContent = '@' + user));
+
+    // ¿Sorteo vigente? (activo, con post y hasta el final del día de término, hora de Chile aprox.)
+    const post = /^https:\/\/(www\.)?instagram\.com\//i.test(String(c.sorteo_post || '')) ? String(c.sorteo_post) : '';
+    const activo = c.sorteo_activo === true || c.sorteo_activo === 'true';
+    const m = String(c.sorteo_termina || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const fin = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + 1, 3)) : null; // 23:59 en Chile (UTC-3)
+    const vigente = activo && post && (!fin || Date.now() < fin.getTime());
+    document.getElementById('ig-sorteo').hidden = !vigente;
+    document.getElementById('ig-follow').hidden = !!vigente;
+    if (!vigente) return;
+
+    document.querySelectorAll('[data-sorteo-pill]').forEach((el) => (el.hidden = false));
+    if (String(c.sorteo_premio || '').trim()) {
+      document.getElementById('sorteo-premio').textContent = String(c.sorteo_premio).trim();
+      document.querySelectorAll('[data-sorteo-pill]').forEach((el) => (el.textContent = '🎁 Sorteo: ' + String(c.sorteo_premio).trim().replace(/ en el Depto 505$/i, '')));
+    }
+    document.getElementById('sorteo-btn').href = post;
+    const fecha = document.getElementById('sorteo-fecha');
+    if (m) {
+      const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+      const f = (o) => d.toLocaleDateString('es-CL', Object.assign({ timeZone: 'UTC' }, o));
+      fecha.textContent = `Participa hasta el ${f({ weekday: 'long' })} ${f({ day: 'numeric' })} de ${f({ month: 'long' })} a las 23:59.`;
+    } else fecha.textContent = '';
+    const bases = String(c.sorteo_bases || '').split('\n').map((l) => l.trim()).filter(Boolean);
+    document.getElementById('sorteo-bases').innerHTML = bases.map((b) => `<li>${esc(b)}</li>`).join('');
+    document.querySelector('.ig-bases').hidden = !bases.length;
   }
 
   async function loadRemote() {
