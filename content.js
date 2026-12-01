@@ -30,7 +30,7 @@ window.SITE_CONTENT = {
 
   // Sorteo en Instagram. Se muestra solo si está activo, hay Instagram, está el link del post
   // y todavía no pasa la fecha de término. Si no, se muestra solo la invitación a seguir la cuenta.
-  sorteo_activo: true,
+  sorteo_activo: false,
   sorteo_premio: "1 noche gratis en el Depto 505",
   sorteo_termina: "2026-12-19",   // último día para participar (AAAA-MM-DD)
   sorteo_post: "",                // link del post del sorteo en Instagram
