@@ -117,6 +117,17 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18p
     </section>
 
     <section class="card">
+      <h2>Reserva directo, sin comisión</h2>
+      <p class="hint">Sección que invita a reservar directo contigo por WhatsApp. Deja el título vacío para ocultarla. Lo que escribas entre *asteriscos* sale destacado en dorado.</p>
+      <label for="f-directo_titulo">Título</label>
+      <input id="f-directo_titulo" maxlength="90" placeholder="Reserva directo conmigo, *sin comisión*.">
+      <label for="f-directo_bajada">Texto</label>
+      <textarea id="f-directo_bajada" maxlength="300"></textarea>
+      <label for="f-directo_beneficios">Beneficios (uno por línea, “Título: detalle”)</label>
+      <textarea id="f-directo_beneficios" maxlength="900" style="min-height:130px" placeholder="Sin comisión de plataforma: Te ahorras el cargo por servicio de Airbnb."></textarea>
+    </section>
+
+    <section class="card">
       <h2>Anfitriones</h2>
       <p class="hint">El primero es el contacto principal: su nombre sale en el botón de WhatsApp. Usa ▲ para cambiar el orden. Toca “Cambiar foto” para subir una foto de perfil.</p>
       <div id="hosts"></div>
@@ -168,7 +179,7 @@ button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18p
   const cfg = window.SITE_CONFIG;
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
   const $ = (id) => document.getElementById(id);
-  const FIELDS = ['titulo','bajada','aviso','asistente_info','rating','reviews','huespedes','dormitorios','camas','banos','whatsapp','airbnb','booking'];
+  const FIELDS = ['titulo','bajada','aviso','directo_titulo','directo_bajada','directo_beneficios','asistente_info','rating','reviews','huespedes','dormitorios','camas','banos','whatsapp','airbnb','booking'];
   let data = null;
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -33,6 +33,27 @@
     if (c.aviso && String(c.aviso).trim()) { aviso.textContent = c.aviso; aviso.hidden = false; }
     else aviso.hidden = true;
 
+    // Reserva directo, sin comisión
+    const dir = document.getElementById('directo');
+    if (dir && c.directo_titulo !== undefined) {
+      const on = !!String(c.directo_titulo || '').trim();
+      dir.hidden = !on;
+      document.querySelectorAll('[data-directo-link]').forEach((a) => (a.hidden = !on));
+      if (on) {
+        document.getElementById('directo-titulo').innerHTML = esc(c.directo_titulo).replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        if (String(c.directo_bajada || '').trim()) document.getElementById('directo-bajada').textContent = c.directo_bajada;
+        const items = String(c.directo_beneficios || '').split('\n').map((l) => l.trim()).filter(Boolean);
+        if (items.length) {
+          document.getElementById('directo-beneficios').innerHTML = items.map((l) => {
+            const k = l.indexOf(':');
+            const t = k > 0 ? l.slice(0, k).trim() : l;
+            const d = k > 0 ? l.slice(k + 1).trim() : '';
+            return `<li><span class="directo-ico" aria-hidden="true">✓</span><div><b>${esc(t)}</b>${d ? `<small>${esc(d)}</small>` : ''}</div></li>`;
+          }).join('');
+        }
+      }
+    }
+
     // Anfitriones (el primero es el contacto principal)
     const hostWsp = (h) => {
       const num = String(h.whatsapp || '').replace(/\D/g, '');

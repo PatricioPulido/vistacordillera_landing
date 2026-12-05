@@ -39,6 +39,13 @@ window.SITE_CONTENT = {
   // no pongas aquí códigos de acceso ni claves de wifi.
   asistente_info: "",
 
+  // Sección "Reserva directo" (deja el título vacío "" para ocultarla).
+  // En el título, lo que pongas entre *asteriscos* sale destacado en dorado.
+  // Beneficios: uno por línea, con el formato "Título: detalle" (el detalle es opcional).
+  directo_titulo: "Reserva directo conmigo, *sin comisión*.",
+  directo_bajada: "Es el mismo depto y los mismos anfitriones que en Airbnb, pero sin el cargo por servicio de la plataforma. Escríbeme por WhatsApp, te confirmo disponibilidad y precio al tiro.",
+  directo_beneficios: "Sin comisión de plataforma: Te ahorras el cargo por servicio de Airbnb o Booking.\nMejor precio: La tarifa directa siempre es igual o más baja que en las apps.\nTrato directo con el anfitrión: Hablas conmigo desde la cotización hasta el check-out.\nMás flexibilidad: Horarios de llegada y salida, estadías largas y descuentos por semana o mes.",
+
   // Galería: la primera foto es la grande. Puedes agregar, quitar o reordenar.
   fotos: [
     { src: "img/habitacion.jpg", texto: "Dormitorio con ventanal de piso a cielo" },
