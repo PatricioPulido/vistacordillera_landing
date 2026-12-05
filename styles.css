@@ -173,6 +173,23 @@ nav.scrolled{background:rgba(15,30,43,.86);backdrop-filter:blur(12px);-webkit-ba
 .review .av{width:40px;height:40px;border-radius:50%;background:var(--night);color:var(--amber);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:600;}
 .review figcaption small{display:block;color:var(--muted);font-size:.8rem;}
 
+/* RESERVA DIRECTO */
+.pill-link{text-decoration:none;color:#fff;transition:background .2s;}
+.pill-link:hover{background:rgba(255,255,255,.24);}
+.pill-link[hidden],.directo[hidden]{display:none;}
+.directo{padding-top:0;scroll-margin-top:90px;}
+.directo-card{position:relative;overflow:hidden;background:var(--night);color:var(--paper);border-radius:28px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;box-shadow:var(--shadow);isolation:isolate;}
+.directo-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 0% 100%,rgba(232,163,61,.28),transparent 55%);}
+.directo-card h2 em{font-style:italic;color:var(--amber-2);font-weight:500;}
+.directo-lede{color:var(--slate);font-size:1.06rem;margin:18px 0 30px;max-width:46ch;}
+.directo-list{list-style:none;display:grid;gap:12px;}
+.directo-list li{display:flex;gap:14px;align-items:flex-start;background:var(--night-2);border:1px solid var(--line-d);border-radius:16px;padding:16px 18px;}
+.directo-list b{display:block;font-size:1rem;}
+.directo-list small{display:block;color:var(--slate);font-size:.86rem;line-height:1.45;margin-top:2px;}
+.directo-ico{flex:none;width:28px;height:28px;border-radius:50%;background:var(--amber);color:var(--night);display:grid;place-items:center;font-weight:700;font-size:.9rem;}
+@media(max-width:900px){.directo-card{grid-template-columns:1fr;gap:32px;padding:40px 28px;}}
+@media(max-width:480px){.directo-card{padding:32px 20px;border-radius:22px;}.directo .btn-lg{width:100%;padding:16px 20px;}}
+
 /* HOST */
 .host-grid{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;max-width:900px;}
 @media(max-width:700px){.host-grid{grid-template-columns:1fr;gap:24px;}}
